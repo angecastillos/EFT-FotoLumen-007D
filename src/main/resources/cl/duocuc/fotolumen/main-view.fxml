@@ -23,7 +23,7 @@
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label text="Buscar (código o cliente):"/>
                 <TextField fx:id="txtBuscar" promptText="Ej: FOT-0001 o Agencia Austral" HBox.hgrow="ALWAYS"/>
-                <Button text="Limpiar" onAction="#handleLimpiarBusqueda"/>
+                <Button text="Limpiar" onAction="#LimpiarBusqueda"/>
             </HBox>
 
             <TableView fx:id="tablaReservas" VBox.vgrow="ALWAYS">
@@ -38,9 +38,9 @@
             </TableView>
 
             <HBox spacing="10" alignment="CENTER_LEFT">
-                <Button text="Nueva Solicitud" onAction="#handleNuevaSolicitud" styleClass="boton-azul"/>
-                <Button text="Editar Seleccionada" onAction="#handleEditarSolicitud" styleClass="boton-gris"/>
-                <Button text="Eliminar Seleccionada" onAction="#handleEliminarSolicitud" styleClass="boton-rojo"/>
+                <Button text="Nueva Solicitud" onAction="#NuevaSolicitud" styleClass="boton-azul"/>
+                <Button text="Editar Seleccionada" onAction="#EditarSolicitud" styleClass="boton-gris"/>
+                <Button text="Eliminar Seleccionada" onAction="#EliminarSolicitud" styleClass="boton-rojo"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="lblTotal" text="Total estimado: $0" style="-fx-font-weight: bold;"/>
             </HBox>

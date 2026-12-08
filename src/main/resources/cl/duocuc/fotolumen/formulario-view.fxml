@@ -95,7 +95,7 @@
     </VBox>
 
     <HBox alignment="CENTER_RIGHT" spacing="10">
-        <Button onAction="#handleCancelar" text="Cancelar" />
-        <Button onAction="#handleGuardar" styleClass="boton-azul" text="Guardar" />
+        <Button onAction="#Cancelar" text="Cancelar" />
+        <Button onAction="#Guardar" styleClass="boton-azul" text="Guardar" />
     </HBox>
 </VBox>
