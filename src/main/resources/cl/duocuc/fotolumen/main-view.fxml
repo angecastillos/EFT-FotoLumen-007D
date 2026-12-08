@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="580.0" prefWidth="900.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duocuc.fotolumen.controller.MainController">
+
+    <top>
+        <VBox styleClass="encabezado">
+            <Label text="FotoLumen - Gestión de Estudio Fotográfico" styleClass="titulo"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar (código o cliente):"/>
+                <TextField fx:id="txtBuscar" promptText="Ej: FOT-0001 o Agencia Austral" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#handleLimpiarBusqueda"/>
+            </HBox>
+
+            <TableView fx:id="tablaReservas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colCliente" text="Entidad Relacionada" prefWidth="240"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="colValor" text="Valor Calculado" prefWidth="130"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="180"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Nueva Solicitud" onAction="#handleNuevaSolicitud" styleClass="boton-azul"/>
+                <Button text="Editar Seleccionada" onAction="#handleEditarSolicitud" styleClass="boton-gris"/>
+                <Button text="Eliminar Seleccionada" onAction="#handleEliminarSolicitud" styleClass="boton-rojo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotal" text="Total estimado: $0" style="-fx-font-weight: bold;"/>
+            </HBox>
+
+            <Label fx:id="lblResumen" text="Seleccione una solicitud de la tabla para ver su resumen."/>
+        </VBox>
+    </center>
+</BorderPane>
