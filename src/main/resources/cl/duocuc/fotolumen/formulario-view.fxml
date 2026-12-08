@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="500.0" stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duocuc.fotolumen.controller.FormularioController">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label fx:id="lblTituloForm" text="Registrar Solicitud" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="C贸digo (FOT-0000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="FOT-0004" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <HBox spacing="15" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <RadioButton fx:id="rbRetrato" text="Retrato" selected="true">
+                <toggleGroup>
+                    <ToggleGroup fx:id="grupoTipo"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbProducto" text="Producto" toggleGroup="$grupoTipo"/>
+        </HBox>
+
+        <Label text="Descripci贸n:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Sesiones (1-100):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSesiones" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="250" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <HBox spacing="15">
+        <VBox fx:id="boxRetrato" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Datos Retrato" style="-fx-font-weight: bold;"/>
+            <Label text="Personas (1-500):"/>
+            <TextField fx:id="txtPersonas"/>
+            <Label text="Fondo:"/>
+            <ComboBox fx:id="cmbFondo" prefWidth="200"/>
+        </VBox>
+
+        <VBox fx:id="boxProducto" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Datos Producto" style="-fx-font-weight: bold;"/>
+            <Label text="Escala:"/>
+            <ComboBox fx:id="cmbEscala" prefWidth="200"/>
+            <Label text="Edici贸n:"/>
+            <ComboBox fx:id="cmbEdicion" prefWidth="200"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+
+    <VBox spacing="6">
+        <CheckBox fx:id="chkNuevoCliente" text="Registrar un cliente nuevo"/>
+        <ComboBox fx:id="cmbClientes" promptText="Seleccione cliente existente" prefWidth="460"/>
+
+        <GridPane fx:id="gridNuevoCliente" hgap="10" vgap="6" disable="true">
+            <Label text="C贸digo (ENT-0000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCliCodigo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre cliente:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCliNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Correo cliente:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCliCorreo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#handleCancelar"/>
+        <Button text="Guardar" onAction="#handleGuardar" styleClass="boton-azul"/>
+    </HBox>
+</VBox>
