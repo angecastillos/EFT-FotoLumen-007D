@@ -1,0 +1,54 @@
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+.encabezado {
+    -fx-background-color: #1e293b;
+    -fx-padding: 15;
+}
+
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.boton-azul {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-gris {
+    -fx-background-color: #475569;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-rojo {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell.fila-pendiente {
+    -fx-background-color: #fef3c7;
+}
+
+.table-row-cell.fila-en-proceso {
+    -fx-background-color: #dbeafe;
+}
+
+.table-row-cell.fila-finalizada {
+    -fx-background-color: #dcfce7;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #334155;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
