@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/fotolumen/view/main-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duocuc/fotolumen/main-view.fxml"));
         Parent root = loader.load();
         Scene scene = new Scene(root);
         stage.setTitle("FotoLumen - Gestion de Solicitudes");

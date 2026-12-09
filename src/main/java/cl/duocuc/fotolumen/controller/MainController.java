@@ -157,7 +157,7 @@ public class MainController {
 
     private void abrirFormulario(ReservaFoto reservaEditar) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duocuc/fotolumen/view/formulario-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duocuc/fotolumen/formulario-view.fxml"));
             Parent root = loader.load();
 
             FormularioController controller = loader.getController();
