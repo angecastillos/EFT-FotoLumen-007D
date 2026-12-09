@@ -30,7 +30,7 @@ public class ReservaFotoMySqlDAO implements ReservaFotoDAO {
                     if (ps.executeUpdate() == 0)
                         throw new SQLException("No se insertó la solicitud.");
                 }
-                insertarHija(con, reserva);
+                insertar(con, reserva);
                 con.commit();
             } catch (SQLException e) {
                 con.rollback();
@@ -39,7 +39,7 @@ public class ReservaFotoMySqlDAO implements ReservaFotoDAO {
         }
     }
 
-    private void insertarHija(Connection con, ReservaFoto r) throws SQLException {
+    private void insertar(Connection con, ReservaFoto r) throws SQLException {
         if (r instanceof Retrato ret) {
             try (PreparedStatement ps = con.prepareStatement(
                     "INSERT INTO retrato (codigo_reserva, cantidad_personas, fondo) VALUES (?, ?, ?)")) {
