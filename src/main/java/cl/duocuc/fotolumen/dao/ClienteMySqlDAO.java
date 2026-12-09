@@ -14,9 +14,13 @@ public class ClienteMySqlDAO implements ClienteDAO {
 
     @Override
     public void guardar(Cliente cliente) throws SQLException {
-        String sql = "INSERT INTO cliente (codigo, nombre, correo) VALUES (?, ?, ?)";
-        try (Connection connect = DatabaseConnection.getConnection();
-             PreparedStatement ps = connect.prepareStatement(sql)) {
+        String sql = """
+            INSERT INTO cliente 
+                (codigo, nombre, correo) 
+            VALUES (?, ?, ?)
+            """;
+        try (Connection conexion = DatabaseConnection.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, cliente.getCodigo());
             ps.setString(2, cliente.getNombre());
