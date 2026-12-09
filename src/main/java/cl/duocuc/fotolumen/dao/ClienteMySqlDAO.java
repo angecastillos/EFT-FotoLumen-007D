@@ -1,5 +1,6 @@
 package cl.duocuc.fotolumen.dao;
 
+import cl.duocuc.fotolumen.database.DatabaseConnection;
 import cl.duocuc.fotolumen.modelo.Cliente;
 
 import java.sql.Connection;
@@ -14,8 +15,8 @@ public class ClienteMySqlDAO implements ClienteDAO {
     @Override
     public void guardar(Cliente cliente) throws SQLException {
         String sql = "INSERT INTO cliente (codigo, nombre, correo) VALUES (?, ?, ?)";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection connect = DatabaseConnection.getConnection();
+             PreparedStatement ps = connect.prepareStatement(sql)) {
 
             ps.setString(1, cliente.getCodigo());
             ps.setString(2, cliente.getNombre());
@@ -31,8 +32,8 @@ public class ClienteMySqlDAO implements ClienteDAO {
     @Override
     public Cliente buscarPorCodigo(String codigo) throws SQLException {
         String sql = "SELECT codigo, nombre, correo FROM cliente WHERE codigo = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
 
             ps.setString(1, codigo);
             try (ResultSet rs = ps.executeQuery()) {
