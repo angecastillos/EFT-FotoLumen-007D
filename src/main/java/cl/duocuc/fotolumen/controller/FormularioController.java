@@ -123,19 +123,16 @@ public class FormularioController {
     @FXML
     private void handleGuardar() {
         try {
-            // 1. Validar código FOT-0000
             String codigo = txtCodigo.getText().trim().toUpperCase();
             if (codigo.length() != 8 || !codigo.startsWith("FOT-") || !sonNumeros(codigo.substring(4))) {
                 throw new IllegalArgumentException("El código debe tener formato FOT-0000 (ejemplo: FOT-0004).");
             }
 
-            // 2. Validar descripción
             String descripcion = txtDescripcion.getText().trim();
             if (descripcion.isEmpty()) {
                 throw new IllegalArgumentException("La descripción no puede estar vacía.");
             }
 
-            // 3. Validar sesiones (1 a 100)
             int sesiones = Integer.parseInt(txtSesiones.getText().trim());
             if (sesiones < 1 || sesiones > 100) {
                 throw new IllegalArgumentException("La cantidad de sesiones debe estar entre 1 y 100.");
@@ -143,7 +140,6 @@ public class FormularioController {
 
             String estado = cmbEstado.getValue();
 
-            // 4. Validar cliente (existente o nuevo)
             Cliente cliente;
             boolean esClienteNuevo = chkNuevoCliente.isSelected();
             if (esClienteNuevo) {
@@ -170,7 +166,6 @@ public class FormularioController {
                 }
             }
 
-            // 5. Crear Retrato o Producto leyendo solo los campos habilitados
             ReservaFoto solicitud;
             if (rbRetrato.isSelected()) {
                 int personas = Integer.parseInt(txtPersonas.getText().trim());
@@ -185,7 +180,6 @@ public class FormularioController {
                 solicitud = new Producto(codigo, descripcion, sesiones, estado, cliente, escala, edicion);
             }
 
-            // 6. Guardar o editar en base de datos
             if (reservaOriginal == null) {
                 repository.registrarSolicitud(solicitud, esClienteNuevo);
             } else {

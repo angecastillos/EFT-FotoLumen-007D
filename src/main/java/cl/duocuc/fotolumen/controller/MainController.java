@@ -55,7 +55,6 @@ public class MainController {
 
         tablaReservas.setItems(listaTabla);
 
-        // Variante I2: Estilo distinto para cada estado en las filas de la tabla
         tablaReservas.setRowFactory(tv -> new TableRow<ReservaFoto>() {
             @Override
             protected void updateItem(ReservaFoto item, boolean empty) {
@@ -73,10 +72,8 @@ public class MainController {
             }
         });
 
-        // RF3: Búsqueda en tiempo real sin botón
         txtBuscar.textProperty().addListener((obs, anterior, nuevoTexto) -> filtrarTabla(nuevoTexto));
 
-        // RF7: Mostrar resumen polimórfico al seleccionar fila
         tablaReservas.getSelectionModel().selectedItemProperty().addListener((obs, ant, seleccionada) -> {
             if (seleccionada != null) {
                 lblResumen.setText(seleccionada.obtenerResumen());
