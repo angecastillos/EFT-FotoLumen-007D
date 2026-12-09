@@ -1,7 +1,5 @@
 package cl.duocuc.fotolumen.controller;
 
-import cl.duocuc.fotolumen.dao.ClienteMySqlDAO;
-import cl.duocuc.fotolumen.dao.ReservaFotoMySqlDAO;
 import cl.duocuc.fotolumen.modelo.ReservaFoto;
 import cl.duocuc.fotolumen.repository.ReservaFotoRepository;
 
@@ -35,13 +33,15 @@ public class MainController {
     @FXML private Label lblTotal;
     @FXML private Label lblResumen;
 
-    private ReservaFotoRepository repository;
+    private final ReservaFotoRepository repository;
+    public MainController(ReservaFotoRepository repository){
+        this.repository = repository;
+    }
     private ObservableList<ReservaFoto> listaTabla;
     private List<ReservaFoto> todasLasReservas;
 
     @FXML
     public void initialize() {
-        repository = new ReservaFotoRepository(new ReservaFotoMySqlDAO(), new ClienteMySqlDAO());
         listaTabla = FXCollections.observableArrayList();
         todasLasReservas = new ArrayList<>();
 

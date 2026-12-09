@@ -105,7 +105,8 @@ public class ReservaFotoMySqlDAO implements ReservaFotoDAO {
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, codigo);
-            ps.executeUpdate();
+            if(ps.executeUpdate() == 0)
+                throw new SQLException("La solicitud" + codigo + "no existe");
         }
     }
 
