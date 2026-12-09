@@ -113,17 +113,17 @@ public class MainController {
     }
 
     @FXML
-    private void handleLimpiarBusqueda() {
+    private void LimpiarBusqueda() {
         txtBuscar.clear();
     }
 
     @FXML
-    private void handleNuevaSolicitud() {
+    private void NuevaSolicitud() {
         abrirFormulario(null);
     }
 
     @FXML
-    private void handleEditarSolicitud() {
+    private void EditarSolicitud() {
         ReservaFoto seleccionada = tablaReservas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             mostrarMensaje(Alert.AlertType.WARNING, "Aviso", "Debe seleccionar una solicitud para editar.");
@@ -133,7 +133,7 @@ public class MainController {
     }
 
     @FXML
-    private void handleEliminarSolicitud() {
+    private void EliminarSolicitud() {
         ReservaFoto seleccionada = tablaReservas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             mostrarMensaje(Alert.AlertType.WARNING, "Aviso", "Debe seleccionar una solicitud para eliminar.");

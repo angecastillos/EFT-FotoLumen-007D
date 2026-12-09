@@ -16,90 +16,88 @@ import java.util.List;
 public class ReservaFotoMySqlDAO implements ReservaFotoDAO {
     @Override
     public void guardar(ReservaFoto reserva) throws SQLException {
-        String sqlP = """ 
-                    INSERT INTO reserva_foto
-                        (codigo, descripcion, cantidad_sesiones, estado,
-                        tipo, codigo_cliente) VALUES (?, ?, ?, ?, ?, ?)
-                    """;
-
-        try (Connection conexion = DatabaseConnection.getConnection();
-             PreparedStatement psP = conexion.prepareStatement(sqlP)) {
-
-            psP.setString(1, reserva.getCodigo());
-            psP.setString(2, reserva.getDescripcion());
-            psP.setInt(3, reserva.getCantidadSesiones());
-            psP.setString(4, reserva.getEstado());
-            psP.setString(5, reserva.getTipo());
-            psP.setString(6, reserva.getCliente().getCodigo());
-
-            if (reserva instanceof Retrato) {
-                Retrato ret = (Retrato) reserva;
-                String sqlR = """
-                    INSERT INTO retrato 
-                        (codigo_reserva, cantidad_personas, fondo) 
-                        VALUES (?, ?, ?)
-                    """;
-                try (PreparedStatement psH = conexion.prepareStatement(sqlR)) {
-                    psH.setString(1, ret.getCodigo());
-                    psH.setInt(2, ret.getCantidadPersonas());
-                    psH.setString(3, ret.getFondo());
-                    psH.executeUpdate();
+        String sqlP = "INSERT INTO reserva_foto (codigo, descripcion, cantidad_sesiones, estado, tipo, codigo_cliente) VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection con = DatabaseConnection.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = con.prepareStatement(sqlP)) {
+                    ps.setString(1, reserva.getCodigo());
+                    ps.setString(2, reserva.getDescripcion());
+                    ps.setInt(3, reserva.getCantidadSesiones());
+                    ps.setString(4, reserva.getEstado());
+                    ps.setString(5, reserva.getTipo());
+                    ps.setString(6, reserva.getCliente().getCodigo());
+                    if (ps.executeUpdate() == 0)
+                        throw new SQLException("No se insertó la solicitud.");
                 }
-            } else if (reserva instanceof Producto) {
-                Producto prod = (Producto) reserva;
-                String sqlPro = """
-                            INSERT INTO producto 
-                                (codigo_reserva, escala, 
-                                 edicion) VALUES (?, ?, ?)
-                            """;
-                try (PreparedStatement psH = conexion.prepareStatement(sqlPro)) {
-                    psH.setString(1, prod.getCodigo());
-                    psH.setString(2, prod.getEscala());
-                    psH.setString(3, prod.getEdicion());
-                    psH.executeUpdate();
-                }
+                insertarHija(con, reserva);
+                con.commit();
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
             }
         }
+    }
 
+    private void insertarHija(Connection con, ReservaFoto r) throws SQLException {
+        if (r instanceof Retrato ret) {
+            try (PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO retrato (codigo_reserva, cantidad_personas, fondo) VALUES (?, ?, ?)")) {
+                ps.setString(1, ret.getCodigo());
+                ps.setInt(2, ret.getCantidadPersonas());
+                ps.setString(3, ret.getFondo());
+                if (ps.executeUpdate() == 0) throw new SQLException("No se insertó el retrato.");
+            }
+        } else if (r instanceof Producto prod) {
+            try (PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO producto (codigo_reserva, escala, edicion) VALUES (?, ?, ?)")) {
+                ps.setString(1, prod.getCodigo());
+                ps.setString(2, prod.getEscala());
+                ps.setString(3, prod.getEdicion());
+                if (ps.executeUpdate() == 0) throw new SQLException("No se insertó el producto.");
+            }
+        }
     }
 
     @Override
     public void actualizar(ReservaFoto reserva) throws SQLException {
-        String sqlP = "INSERT INTO reserva_foto (codigo, descripcion, cantidad_sesiones, estado, tipo, codigo_cliente) VALUES (?, ?, ?, ?, ?, ?)";
-
-        try (Connection conexion = DatabaseConnection.getConnection();
-             PreparedStatement psP = conexion.prepareStatement(sqlP)) {
-
-            psP.setString(1, reserva.getCodigo());
-            psP.setString(2, reserva.getDescripcion());
-            psP.setInt(3, reserva.getCantidadSesiones());
-            psP.setString(4, reserva.getEstado());
-            psP.setString(5, reserva.getTipo());
-            psP.setString(6, reserva.getCliente().getCodigo());
-            psP.executeUpdate();
-
-            if (reserva instanceof Retrato) {
-                Retrato ret = (Retrato) reserva;
-                String sqlR = "INSERT INTO retrato (codigo_reserva, cantidad_personas, fondo) VALUES (?, ?, ?)";
-                try (PreparedStatement psH = conexion.prepareStatement(sqlR)) {
-                    psH.setString(1, ret.getCodigo());
-                    psH.setInt(2, ret.getCantidadPersonas());
-                    psH.setString(3, ret.getFondo());
-                    psH.executeUpdate();
+        String sqlP = "UPDATE reserva_foto SET descripcion=?, cantidad_sesiones=?, estado=?, codigo_cliente=? WHERE codigo=?";
+        try (Connection con = DatabaseConnection.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = con.prepareStatement(sqlP)) {
+                    ps.setString(1, reserva.getDescripcion());
+                    ps.setInt(2, reserva.getCantidadSesiones());
+                    ps.setString(3, reserva.getEstado());
+                    ps.setString(4, reserva.getCliente().getCodigo());
+                    ps.setString(5, reserva.getCodigo());
+                    if (ps.executeUpdate() == 0)
+                        throw new SQLException("La solicitud no existe: " + reserva.getCodigo());
                 }
-            } else if (reserva instanceof Producto) {
-                Producto prod = (Producto) reserva;
-                String sqlPro = "INSERT INTO producto (codigo_reserva, escala, edicion) VALUES (?, ?, ?)";
-                try (PreparedStatement psH = conexion.prepareStatement(sqlPro)) {
-                    psH.setString(1, prod.getCodigo());
-                    psH.setString(2, prod.getEscala());
-                    psH.setString(3, prod.getEdicion());
-                    psH.executeUpdate();
+                if (reserva instanceof Retrato ret) {
+                    try (PreparedStatement ps = con.prepareStatement(
+                            "UPDATE retrato SET cantidad_personas=?, fondo=? WHERE codigo_reserva=?")) {
+                        ps.setInt(1, ret.getCantidadPersonas());
+                        ps.setString(2, ret.getFondo());
+                        ps.setString(3, ret.getCodigo());
+                        ps.executeUpdate();
+                    }
+                } else if (reserva instanceof Producto prod) {
+                    try (PreparedStatement ps = con.prepareStatement(
+                            "UPDATE producto SET escala=?, edicion=? WHERE codigo_reserva=?")) {
+                        ps.setString(1, prod.getEscala());
+                        ps.setString(2, prod.getEdicion());
+                        ps.setString(3, prod.getCodigo());
+                        ps.executeUpdate();
+                    }
                 }
+                con.commit();
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
             }
         }
     }
-
     @Override
     public void eliminar(String codigo) throws SQLException {
         String sql = "DELETE FROM reserva_foto WHERE codigo = ?";

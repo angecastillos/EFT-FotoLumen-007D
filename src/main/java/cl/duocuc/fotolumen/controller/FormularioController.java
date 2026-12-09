@@ -121,7 +121,7 @@ public class FormularioController {
     }
 
     @FXML
-    private void handleGuardar() {
+    private void Guardar() {
         try {
             String codigo = txtCodigo.getText().trim().toUpperCase();
             if (codigo.length() != 8 || !codigo.startsWith("FOT-") || !sonNumeros(codigo.substring(4))) {
@@ -206,7 +206,7 @@ public class FormularioController {
     }
 
     @FXML
-    private void handleCancelar() {
+    private void Cancelar() {
         guardado = false;
         cerrar();
     }
